@@ -1,0 +1,3 @@
+alter table public.opportunities add column if not exists radar_key text unique, add column if not exists turkey_priority integer not null default 0 check(turkey_priority between 0 and 100), add column if not exists priority_reason text;
+create index if not exists gtr_priority_idx on public.opportunities(turkey_priority desc,created_at desc);
+alter table public.sources add column if not exists collection_mode text not null default 'manual' check(collection_mode in ('manual','json_feed','rss','atom')), add column if not exists feed_url text, add column if not exists default_country text, add column if not exists default_sector text;
